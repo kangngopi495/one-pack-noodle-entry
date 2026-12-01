@@ -21,11 +21,23 @@ LINE = (
 )
 MAX_CHARS = 1000
 
+# Every element the judge brief requires must appear in the text:
+# the five components with exact amounts, the two variations, the
+# three tips, plus the pack size and broth volume the recipe is built on.
+REQUIRED = (
+    "85g", "500ml", "Broth boost", "Protein:", "Vegetables:", "Egg:",
+    "Toppings:", "6.5 min", "2.5 min", "medium heat", "high heat",
+    "Variations:", "Spicy peanut", "Sour-fresh", "Tips:",
+)
+
 
 def main() -> None:
     # Enforce the competition gate locally: 1-1000 chars, not blank.
     assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
     assert LINE.strip() == LINE
+    assert all(marker in LINE for marker in REQUIRED), [
+        marker for marker in REQUIRED if marker not in LINE
+    ]
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
